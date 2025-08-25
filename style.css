@@ -1,0 +1,116 @@
+body {
+  margin:0;
+  padding:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top left, #fff1c2, #ffd700, #fff1c2);
+  overflow:hidden;
+  perspective:1200px;
+  font-family:'Arial', sans-serif;
+  cursor:pointer;
+}
+
+.container {
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+.container:hover {
+  transform: rotateY(10deg) rotateX(10deg) scale(1.05);
+}
+
+.card {
+  background: linear-gradient(145deg, #fff8e1, #ffe066);
+  border-radius: 30px;
+  padding:50px 40px;
+  max-width:450px;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(0,0,0,0.35), 0 0 60px rgba(255,223,0,0.5);
+  transform-style: preserve-3d;
+  position:relative;
+  overflow:hidden;
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.heart {
+  font-size:90px;
+  color:#ff1e56;
+  animation: beatHeart 1s infinite;
+  margin-bottom:25px;
+}
+
+@keyframes beatHeart {
+  0%,100% { transform: scale(1) rotateY(0deg); }
+  50% { transform: scale(1.6) rotateY(180deg); }
+}
+
+.message {
+  font-size:22px;
+  font-weight:bold;
+  line-height:1.5;
+  background: linear-gradient(90deg, #ffd700, #ef1a1a, #ffd700);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation: glitterText 2s infinite linear;
+}
+
+@keyframes glitterText {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+.footer {
+  margin-top:30px;
+  font-size:16px;
+  color:#333;
+  font-weight:bold;
+}
+
+.confetti {
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  top:-10px;
+  opacity:0.8;
+  animation: fall3D linear infinite;
+}
+
+@keyframes fall3D {
+  0% { transform: translate3d(0,0,0) rotateX(0deg) rotateY(0deg); opacity:1; }
+  100% { transform: translate3d(100vw,100vh,400px) rotateX(720deg) rotateY(720deg); opacity:0; }
+}
+
+.particle {
+  position:absolute;
+  width:5px;
+  height:5px;
+  background:gold;
+  border-radius:50%;
+  top:0;
+  animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+  0% { transform: translate3d(0,0,0); opacity:1; }
+  100% { transform: translate3d(100vw,80vh,200px); opacity:0; }
+}
+
+.smallHeart {
+  position:absolute;
+  font-size:24px;
+  animation: orbit 6s linear infinite;
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
